@@ -46,6 +46,7 @@ Everything still works; you just won't have cross-device sync or the iCloud copy
 - The **sidebar** lists three views — **Dashboard**, **Forecast**, **Money Map** — followed by your **Deposit Accounts** and **Credit Cards** with live balances.
 - On the Mac, the **toolbar** (top right) holds seven buttons: **Import**, **Add Account**, **Recurring**, **Future Events**, **Forecast**, **Inbox**, and **Settings**. Hover any of them for a description.
 - On **iPad and iPhone**, those same actions live in the **⋯ menu** at the top of the sidebar.
+- **This manual** is always one click away: **Help → BaselineLab User Manual** (⌘?) on the Mac, or **User Manual** in the ⋯ menu on iPad and iPhone. It opens the latest version at baselinelab.app.
 
 ### On iPad and iPhone
 
