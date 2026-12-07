@@ -1,6 +1,6 @@
 # BaselineLab User Manual
 
-*Version 1.0 — for macOS and iPad*
+*Version 0.1 (beta) — for Mac, iPad, and iPhone*
 
 ---
 
@@ -15,7 +15,7 @@ You import your bank and card statements, and BaselineLab learns your financial 
 
 A few principles shape everything in the app:
 
-- **Local-first.** Your data lives on your device. If you're signed in to iCloud, it syncs privately between your Mac and iPad through your personal iCloud account — never through anyone else's servers.
+- **Local-first.** Your data lives on your device. If you're signed in to iCloud, it syncs privately across your Mac, iPad, and iPhone through your personal iCloud account — never through anyone else's servers.
 - **Forward-looking.** Most finance apps tell you what you spent. BaselineLab's center of gravity is the *future*: the forecast and its warnings.
 - **Deliberately honest.** Projected income must prove itself (a repeating pattern, or something you explicitly plan). Projected spending is assumed to continue at your recent average. That makes the forecast slightly pessimistic by design — it will warn you early, never late.
 
@@ -44,7 +44,16 @@ Everything still works; you just won't have cross-device sync or the iCloud copy
 ### The window
 
 - The **sidebar** lists three views — **Dashboard**, **Forecast**, **Money Map** — followed by your **Deposit Accounts** and **Credit Cards** with live balances.
-- The **toolbar** (top right) holds seven buttons: **Import**, **Add Account**, **Recurring**, **Future Events**, **Forecast**, **Inbox**, and **Settings**. Hover any of them for a description.
+- On the Mac, the **toolbar** (top right) holds seven buttons: **Import**, **Add Account**, **Recurring**, **Future Events**, **Forecast**, **Inbox**, and **Settings**. Hover any of them for a description.
+- On **iPad and iPhone**, those same actions live in the **⋯ menu** at the top of the sidebar.
+
+### On iPad and iPhone
+
+Everything in this manual works on all three platforms — same data, kept in sync through iCloud. The iPad is a full peer of the Mac. The iPhone is the pocket companion: check the Dashboard and Forecast, review accounts, and import statements anywhere (share a downloaded file straight to BaselineLab — see section 5). The one thing genuinely better done on a bigger screen is *teaching* a new PDF statement layout; once taught anywhere, it imports automatically everywhere.
+
+**Turn the iPhone sideways** for more room: the Forecast chart and its day details sit side by side, the Dashboard's account totals line up in one row, and the Money Map shows nearly every column at once.
+
+![Money Map on iPhone, in landscape](manual-images/15-iphone-money-map.png)
 
 ---
 
@@ -106,14 +115,23 @@ To **delete** an account, swipe left on it in the sidebar. Deleting removes the 
 
 ## 5. Importing statements
 
-Click **Import** (enabled once at least one account exists).
+Click **Import** (enabled once at least one account exists). The import flow takes over the main area of the window — the sidebar stays put — so there's room to see what you're doing; on iPhone it opens full-screen.
 
 ![Import picker](manual-images/04-import-picker.png)
 
 1. Pick the **target account**.
 2. Click **Choose file(s)…** — you can select several files at once; they all import into that account as one batch.
 
-**Supported formats:** QFX, OFX, QBO, and CSV. Every bank offers at least one of these — look for "Download" or "Export" on your statement or activity page, and prefer QFX/OFX when offered (it carries the bank's own transaction IDs, which gives the strongest duplicate protection).
+**Supported formats:** QFX, OFX, QBO, CSV, TSV — and PDF statements. Prefer QFX/OFX when offered (it carries the bank's own transaction IDs, which gives the strongest duplicate protection). Several banks' PDF statements are read natively, and any format BaselineLab can't read automatically can be *taught* — see "When a file needs help" below.
+
+### Share to BaselineLab
+
+You don't have to start from inside the app. Any statement file can be **sent to BaselineLab from wherever you downloaded it**:
+
+- **iPhone / iPad** — in Safari, Mail, or the Files app, tap the share button and choose **BaselineLab** (it appears in the app row for statement files).
+- **Mac** — right-click the file in Finder → **Open With → BaselineLab**, or drop it on the app's Dock icon.
+
+The app opens (or comes forward) with the file listed under **Received files** — pick the target account, tap **Import received file(s)**, and it runs through the exact same preview and duplicate checks as any other import. Saved mappings apply here too, so a statement format you've taught once imports from a share with zero extra steps — download on your phone, share, done.
 
 ### The preview
 
@@ -136,7 +154,70 @@ Three things run on every import, with no action needed from you:
 2. **Recurring detection** — repeating patterns become recurring series (section 6).
 3. **Future-event reconciliation** — if an imported transaction matches a future event you'd planned (within 3 days and $1 or 1%), the event is marked reconciled so it isn't double-counted.
 
-Made a mistake? **Settings → Import history** has an **Undo** button per import session that removes exactly the rows that import inserted.
+Made a mistake? Every import can be undone — see "Fixing an import that went wrong" below.
+
+### Fixing an import that went wrong
+
+Every import is recorded in **Settings → Import history**: one entry per file, showing the file name, the account it went into, the format, how many transactions it added, and when. Each entry has an **Undo** button. Undo removes *exactly* the transactions that import added — nothing else — and the account's anchor balance is untouched.
+
+**Imported into the wrong account** (the most common slip — you picked *Savings* when you meant *Checking*):
+
+1. Open **Settings → Import history** and find the entry — the account name on it will be the wrong one.
+2. Tap **Undo**, then confirm. The transactions disappear from the wrong account. If any of them had been auto-linked to transfers in your other accounts, those links are cleared automatically so the other side is free to pair again.
+3. Click **Import**, choose the **correct** account, and pick the same file again. It previews and imports as if for the first time, and transfer linking re-pairs anything that belongs together.
+
+That's it — no cleanup afterward. If a transfer doesn't re-pair on its own, check the **Inbox**, or right-click the transaction → **Link to transfer…**.
+
+**Imported the wrong file** — same fix: Undo its entry in Import history.
+
+**Imported a statement you'd already imported** — usually nothing to fix: the preview marks rows already in the database as duplicates and skips them by default, and a banner warns *"This file has been imported before."* If duplicates did get in (for example the same month imported once as a PDF and once as a QFX), use **Settings → Find cross-format duplicates…** (see Troubleshooting).
+
+**A real transaction is missing** (it was skipped as a "likely duplicate" — two genuine $3.99 charges on the same day look alike): import the same statement file again into the same account. Everything already present defaults to *skip*; find the missing row, tick it to insert, and import. Only that one row is added.
+
+**A saved mapping read a file wrong** (dates swapped, amounts flipped, rows missing): Undo the import, delete the mapping in **Settings → Saved import mappings**, then import the file again — the field mapper opens and you can teach it correctly.
+
+**Starting over completely** — **Settings → Danger zone → Delete all imported data** removes every imported transaction and the whole import history, but keeps your accounts and their anchor balances. This one can't be undone; prefer per-import Undo whenever you can.
+
+### When a file needs help — the field mapper
+
+Banks invent file layouts faster than any app can hard-code them. When BaselineLab can't read a file automatically — unrecognized CSV columns, a nonstandard OFX layout, an unknown bank's PDF — it doesn't give up: it opens the **field mapper** so you can point out the fields once. You teach each bank's format one time; after that it imports automatically, on every device.
+
+**Start to finish, for a statement BaselineLab doesn't recognize:**
+
+1. **Check for a better format first.** Most banks offer a download in QFX, OFX, or QBO ("Quicken" or "QuickBooks" format) — these import with no mapping at all and carry the bank's own transaction IDs. CSV is next best. Use PDF when it's all your bank offers.
+2. **Import it as usual** — **Import**, pick the account, choose the file (or share it to BaselineLab).
+3. **The mapper opens.** With a single file it opens by itself. In a batch of several files, the ones that need teaching are listed on the left under **Needs mapping** — click **Map fields…** on each.
+4. **Answer each step** (details below). BaselineLab pre-fills every step with its best guess, so often you just check it and click **Continue**. The live count at the bottom ("*N* transactions") tells you whether you're on track.
+5. **On the Values step, check the signs.** A purchase or bill must read **"money out"** and a deposit or card payment **"money in"**. If they're backwards, turn on **Amounts are flipped**.
+6. **On Review, untick anything that isn't a real transaction** — running balances, subtotals, stray text.
+7. Leave **Save this mapping** on and click **Review *N* for import…**. You land on the standard import preview, with the usual duplicate checks; click **Import** to finish.
+
+The next statement from that bank imports straight to the preview — the mapper never appears again unless the bank changes its layout.
+
+![The field mapper](manual-images/05b-field-mapper.png)
+
+The mapper is a short wizard — each answer makes the next question easier, and BaselineLab pre-fills every step with its best guess, so most files are just a few clicks of **Continue**:
+
+1. **Separator** — pick what divides the columns (comma, semicolon, tab, pipe); the file re-splits live below as you choose.
+2. **Rows** — click the row that holds the column names; anything above it (bank preambles, address blocks) is struck out and ignored.
+3. **Fields** — point **Date**, **Description**, and **Amount** (or separate Debit/Credit columns, plus optional Memo and Reference) at columns. Each choice shows the column's real name and two sample values.
+4. **Values** — the gotcha step, with your own data as the answer key: the date-order choices each show your first date interpreted that way ("05.08.2026 → 2026-08-05" vs. "2026-05-08"), and the **flipped amounts** and **European decimals (1.234,56)** switches show exactly how your first amount will be read.
+5. **Review** — the parsed transactions themselves: dates, descriptions, signed amounts, the net total, and *why* any rows were skipped. Every row has a **checkbox** — untick anything that isn't a real transaction (a running balance or stray text can share a row shape with the real thing), and the count and net update live. Nothing is imported on this screen: the button hands your ticked rows to the standard import preview, with its duplicate check and final confirmation still ahead.
+
+An OFX-style file gets the same treatment with tags instead of columns (pick the tag that starts each transaction, then link tags to fields).
+
+**A PDF statement gets its own wizard, on the actual page.** BaselineLab renders the statement full-size and opens on the page that looks most like a transaction table:
+
+1. **Page** — flip to the page with your transactions (usually pre-selected).
+2. **Rows** — drag a box around the transaction rows. The box applies to *every* page, so a table that continues across pages is captured automatically — draw it tall.
+3. **Date / Description / Amount** — one step each: drag a vertical stripe over that column. Skip any running-balance column next to the amounts (a currency column like "USD" is fine — it's ignored).
+4. **Values and Review** work as above.
+
+Every box and stripe is adjustable after you draw it: **drag a round handle** to move just that edge, **grab the middle** to move the whole thing, or **drag anywhere outside it** to redraw from scratch.
+
+Leave **"Save this mapping"** on and BaselineLab remembers the format: the next file with the same shape imports automatically, with a "Used saved mapping" note in the preview. If a bank later renames its columns, the mapper simply reopens (mappings follow column *names*, so mere reordering adapts silently). Saved mappings are listed — and can be deleted — in **Settings → Saved import mappings**.
+
+A few PDFs can't be mapped: scanned documents with no text layer, and statements that print no year anywhere. The live preview makes that obvious immediately — for those, use the bank's CSV/QFX export instead.
 
 ---
 
@@ -300,6 +381,10 @@ Select **Forecast** in the sidebar.
 
 **These entries are the point of the app.** Read them as your funding to-do list: *arrange $X of new money — a brokerage draw, whatever your source is — before this date.* **Jump to first** takes the chart there. When the banner is green ("No shortfalls projected"), your plan covers the horizon.
 
+**"How much do I need for the next month?"** — Set **Horizon** to 30 days and read the banner. Green means the next month is fully funded, including every projected card payment; otherwise the entries *are* the answer — each one a dollar amount and a deadline, and their sum is what the month needs. Widen the horizon step by step to see when the next need lands.
+
+**The banner always judges your whole plan.** No matter which account the View picker is showing — even while you're staring at one card's scariest chart — the shortfall count and its entries cover *every* account, card payment, transfer, and pool move together. A green banner means the **entire household** is funded for the horizon, full stop. So a single account's line can look alarming while the banner stays green: that's the system telling you the money exists and will be where it needs to be. One glance, one verdict, any screen.
+
 Numbers under the chart show what fed the forecast: accounts, transactions, how many series projected, pending events, rules, and the per-account everyday-spend rates.
 
 ---
@@ -321,7 +406,7 @@ Four columns, connected by flowing bands whose **thickness is proportional to mo
 
 Colors: **green** = income · **red** = spending · **blue** = card payments · **straw yellow** = transfers/sweeps.
 
-- **Hover any box** to isolate it — unrelated flows fade, and a readout lists every flow touching that box with exact monthly amounts and rule details ("Autopay day 8 · statement closes day 20 · ≈ $663/mo"). The **≈** marks estimates — sweeps and statement-balance autopays don't have a fixed amount, so the map shows what they average.
+- **Hover any box** (Mac) or **tap it** (iPad and iPhone) to isolate it — unrelated flows fade, and a readout lists every flow touching that box with exact monthly amounts and rule details ("Autopay day 8 · statement closes day 20 · ≈ $663/mo"). The **≈** marks estimates — sweeps and statement-balance autopays don't have a fixed amount, so the map shows what they average. On iPhone the map keeps its full width and pans sideways — or turn the phone to landscape to see more of it at once.
 
 ![Money Map — hovering a savings account isolates its flows](manual-images/14-money-map-hover.png)
 - The **bottom bar** is the punchline: **Coming in** vs **Going out** per month, and the **Net**. Regular activity only — one-off events and unplanned deposits aren't in these totals.
@@ -335,7 +420,7 @@ All numbers are monthly equivalents of your *confirmed* recurring activity plus 
 - **iCloud sync** — automatic when signed in; your private database, no third parties.
 - **Automatic local backups** — once a day at launch, the app writes a full export (per-account CSVs + a complete JSON snapshot) into its own storage, keeping the last seven. Silent and automatic.
 - **Manual export** — **Settings → Backup → Export everything…** writes that same timestamped folder anywhere you choose (an external drive is a fine idea). This is your portable, iCloud-independent backup.
-- **Undo an import** — Settings → Import history → **Undo** removes exactly that session's rows.
+- **Undo an import** — Settings → Import history → **Undo** removes exactly that import's rows and clears any transfer links pointing at them (section 5, "Fixing an import that went wrong").
 - **Danger zone** — deletes all *imported* data while keeping accounts and anchors, for starting history over.
 - **Version guard** — if you ever launch an outdated copy of BaselineLab against a database a newer version has upgraded, the old copy refuses to open it (with a clear message) rather than risk damaging it. Keep one copy of the app installed, and always run the newest.
 
@@ -349,11 +434,15 @@ All numbers are monthly equivalents of your *confirmed* recurring activity plus 
 
 **"The forecast says I'm overspending."** — It might be right; that's the job. Check the per-account *Ongoing spend* rates in the Forecast footer against your instincts. The window is your last six months (highest 1–2 dropped) and self-corrects as unusual months age out. The shortfall entries tell you exactly how much to arrange, by when, in the meantime.
 
-**"A bill/subscription shows twice."** — Check the Inbox for a duplicate-subscription flag; dismiss the outdated series in Recurring. For rows imported twice via different formats, run **Settings → Find cross-format duplicates…**.
+**"I imported a statement into the wrong account."** — Settings → Import history → **Undo** on that entry, then import the file again into the right account. Step by step in section 5, "Fixing an import that went wrong."
 
-**"A transfer or card payment counts as spending."** — The two sides aren't linked. Check the Inbox for the candidate pair, or right-click the transaction → **Link to transfer…**. **Settings → Audit existing transfer links…** reviews links already made.
+**"A bill/subscription shows twice."** — Check the Inbox for a duplicate-subscription flag; dismiss the outdated series in Recurring. For rows imported twice via different formats, run **Settings → Find cross-format duplicates…**. It flags rows in the same account with the same date and amount that came from *different* statement files (two matching charges on a single statement are real and are left alone), plus any exact copies of one transaction. Nothing is deleted until you review the list and confirm — glance down it before you do.
+
+**"A transfer or card payment counts as spending."** — The two sides aren't linked. Check the Inbox for the candidate pair, or right-click the transaction → **Link to transfer…**. **Settings → Audit existing transfer links…** reviews links already made, including links whose other half was deleted — unlink those so the transaction can pair again.
 
 **"My card's projected payment is bigger than my statement."** — You're in the default "pay full balance" mode, which pays everything owed on the due day. Switch Settings → Forecasting to **Pay statement balance** and set each card's closing day for real-world timing.
+
+**"My bank's file won't import."** — If the file opens the field mapper, map the date/description/amount fields once (see "When a file needs help") — BaselineLab remembers the format from then on. If a *previously working* format suddenly opens the mapper, your bank changed its column names; map it once more and the new shape is saved.
 
 **"It says this copy of BaselineLab is out of date."** — You launched an older copy of the app than the one that last touched your data. Find and launch the newest copy; delete stale ones.
 
