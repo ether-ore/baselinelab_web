@@ -128,8 +128,8 @@ footer>div{flex-wrap:wrap}
 .policy-content section{padding:0 0 35px;margin:0 0 35px;border-bottom:1px solid var(--line)}
 .policy-content section:last-child{border-bottom:0}
 .policy-content ul{margin:15px 0 0;padding-left:22px}
-.policy-content a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
-.policy-content a:hover{color:var(--orange)}
+.policy-summary a,.policy-content a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.policy-summary a:hover,.policy-content a:hover{color:var(--orange)}
 
 @media(max-width:760px){
   .site-header{padding:0 6vw}

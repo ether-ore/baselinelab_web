@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Get help with BaselineLab: contact support, read the user manual, and fix common import and sync questions." />
+    <meta name="theme-color" content="#10282a" />
+    <link rel="canonical" href="https://baselinelab.app/support.html" />
+    <meta property="og:title" content="BaselineLab — Support" />
+    <meta property="og:description" content="Contact BaselineLab support, read the user manual, and fix common import and sync questions." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://baselinelab.app/support.html" />
+    <meta property="og:image" content="https://baselinelab.app/assets/screenshots/01-dashboard.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Support — BaselineLab</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20261207" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="BaselineLab home">
+        <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M5 27.5 13.5 19l6 6L31 13.5"/><path d="M5 34h30"/></svg>
+        <span>baseline<span>lab</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#screenshots">Screenshots</a>
+        <a href="index.html#availability">Availability</a>
+      </nav>
+      <a class="privacy-current" href="support.html" aria-current="page">Support</a>
+    </header>
+
+    <main class="policy-page" id="main">
+      <p class="section-label">SUPPORT</p>
+      <h1>Questions, problems,<br/><em>ideas.</em></h1>
+      <p class="policy-updated">BaselineLab for Mac, iPad, and iPhone</p>
+
+      <section class="policy-summary" aria-labelledby="contact">
+        <h2 id="contact">Contact support</h2>
+        <p>Email <a href="mailto:baselinelab@proton.me?subject=BaselineLab%20support">baselinelab@proton.me</a>. Bug reports, questions, and feature ideas are all welcome.</p>
+      </section>
+
+      <div class="policy-content">
+        <section>
+          <h2>What to include</h2>
+          <ul>
+            <li>Which device you're using (Mac, iPad, or iPhone) and its system version</li>
+            <li>What you did, what you expected, and what happened instead</li>
+            <li>A screenshot, if it shows the problem</li>
+          </ul>
+          <p>Please <strong>don't send your statement files or account numbers</strong>. If a file won't import, describe its columns, or send a copy with the names, numbers, and amounts changed.</p>
+        </section>
+
+        <section>
+          <h2>Beta testers</h2>
+          <p>In the TestFlight beta, the quickest way to report something is TestFlight's built-in feedback. On iPhone and iPad, take a screenshot while using BaselineLab and share it as beta feedback. On the Mac, send feedback from the TestFlight app. Email works too.</p>
+        </section>
+
+        <section>
+          <h2>Help resources</h2>
+          <ul>
+            <li><a href="docs/manual.html">User manual</a>: the full illustrated guide. In the app, choose Help → BaselineLab User Manual on the Mac, or ⋯ → User Manual on iPad and iPhone.</li>
+            <li><a href="docs/manual.html#14-troubleshooting">Troubleshooting</a>: fixes for the most common problems</li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="sample-statement.csv" download>Sample statement</a>: fictional data for trying the app without your own</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Common fixes</h2>
+          <p><strong>Imported a statement into the wrong account, or the wrong file.</strong> Open Settings → Import history and choose Undo on that entry. It removes exactly the transactions that import added. Then import the file again into the right account.</p>
+          <p><strong>A file isn't recognized.</strong> Check whether your bank offers QFX, OFX, or QBO ("Quicken" or "QuickBooks") downloads; those import with no setup. Otherwise BaselineLab opens the field mapper so you can teach it the format once.</p>
+          <p><strong>Data isn't showing up on another device.</strong> Make sure each device is signed in to iCloud with the same Apple Account. The app works without iCloud, but then each device keeps its own separate data.</p>
+          <p><strong>Backing up.</strong> Settings → Backup → Export everything writes a complete copy to a folder you choose.</p>
+        </section>
+
+        <section>
+          <h2>Privacy</h2>
+          <p>BaselineLab keeps your financial data on your devices and in your own iCloud account; support never has access to it. Read the <a href="privacy.html">privacy policy</a>.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <a class="brand brand-footer" href="index.html"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M5 27.5 13.5 19l6 6L31 13.5"/><path d="M5 34h30"/></svg><span>baseline<span>lab</span></span></a>
+      <p>Local-first personal finance for a clearer view ahead.</p>
+      <div><a href="index.html">Home</a><a href="docs/manual.html">User manual</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a></div>
+      <small>© <span id="year">2026</span> BaselineLab</small>
+    </footer>
+    <script>document.querySelector('#year').textContent = new Date().getFullYear();</script>
+  </body>
+</html>
